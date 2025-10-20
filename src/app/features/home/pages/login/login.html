@@ -1,0 +1,137 @@
+<div class="login-container">
+  <div class="login-card">
+    <!-- Header -->
+    <div class="login-header">
+      <div class="logo-section">
+        <span class="logo-icon">🛒</span>
+        <span class="logo-text">Ecommerce</span>
+      </div>
+      <h2>Welcome Back</h2>
+      <p class="login-subtitle">Sign in to your account</p>
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email"
+          placeholder="Enter your email address"
+          [class.error]="getFieldError('email')"
+        >
+        <div class="error-message" *ngIf="getFieldError('email')">
+          {{ getFieldError('email') }}
+        </div>
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-input-container">
+          <input 
+            type="password" 
+            id="password" 
+            formControlName="password"
+            placeholder="Enter your password"
+            [class.error]="getFieldError('password')"
+          >
+          <button 
+            type="button" 
+            class="password-toggle"
+            (click)="togglePasswordVisibility()"
+          >
+            <span class="toggle-icon">{{ showPassword() ? '🙈' : '👁️' }}</span>
+          </button>
+        </div>
+        <div class="error-message" *ngIf="getFieldError('password')">
+          {{ getFieldError('password') }}
+        </div>
+      </div>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="form-options">
+        <label class="checkbox-label">
+          <input type="checkbox" class="checkbox-input">
+          <span class="checkbox-custom"></span>
+          <span class="checkbox-text">Remember me</span>
+        </label>
+        <a href="#" class="forgot-password">Forgot Password?</a>
+      </div>
+
+      <!-- Submit Button -->
+      <button 
+        type="submit" 
+        class="btn btn-primary btn-full login-btn"
+        [disabled]="isLoading()"
+      >
+        <span *ngIf="!isLoading()">Sign In</span>
+        <span *ngIf="isLoading()" class="loading-spinner">⏳</span>
+        <span *ngIf="isLoading()">Signing In...</span>
+      </button>
+
+      <!-- Demo Credentials -->
+      <div class="demo-section">
+        <div class="divider">
+          <span class="divider-text">Quick Login</span>
+        </div>
+        <div class="demo-buttons">
+          <button 
+            type="button" 
+            class="demo-btn admin-btn"
+            (click)="fillDemoCredentials('admin')"
+          >
+            <span class="demo-icon">👑</span>
+            Admin Login
+          </button>
+          <button 
+            type="button" 
+            class="demo-btn customer-btn"
+            (click)="fillDemoCredentials('customer')"
+          >
+            <span class="demo-icon">👤</span>
+            Customer Login
+          </button>
+        </div>
+        <div class="demo-info">
+          <p><strong>Admin:</strong> admin@ecommerce.com / password123</p>
+          <p><strong>Customer:</strong> customer@ecommerce.com / password123</p>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="message success" *ngIf="successMessage()">
+        <span class="message-icon">✅</span>
+        {{ successMessage() }}
+      </div>
+      <div class="message error" *ngIf="errorMessage()">
+        <span class="message-icon">❌</span>
+        {{ errorMessage() }}
+      </div>
+    </form>
+
+    <!-- Register Link -->
+    <div class="register-link">
+      <p>Don't have an account? <a routerLink="/register" class="register-link-text">Create Account</a></p>
+    </div>
+
+    <!-- Social Login -->
+    <div class="social-login">
+      <div class="divider">
+        <span class="divider-text">Or continue with</span>
+      </div>
+      <div class="social-buttons">
+        <button class="social-btn google-btn">
+          <span class="social-icon">🔍</span>
+          Google
+        </button>
+        <button class="social-btn facebook-btn">
+          <span class="social-icon">📘</span>
+          Facebook
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

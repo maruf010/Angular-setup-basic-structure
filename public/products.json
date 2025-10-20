@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Bluetooth Headphones",
+    "price": 2999,
+    "description": "High-quality wireless headphones with noise cancellation",
+    "category": "Electronics",
+    "image": "/assets/images/headphones.jpg",
+    "inStock": true
+  },
+  {
+    "id": 2,
+    "name": "Smartphone Case",
+    "price": 599,
+    "description": "Protective case for smartphones with shock absorption",
+    "category": "Accessories",
+    "image": "/assets/images/phone-case.jpg",
+    "inStock": true
+  },
+  {
+    "id": 3,
+    "name": "Laptop Stand",
+    "price": 1299,
+    "description": "Adjustable aluminum laptop stand for better ergonomics",
+    "category": "Office",
+    "image": "/assets/images/laptop-stand.jpg",
+    "inStock": true
+  },
+  {
+    "id": 4,
+    "name": "Mechanical Keyboard",
+    "price": 2499,
+    "description": "RGB mechanical keyboard with blue switches",
+    "category": "Electronics",
+    "image": "/assets/images/keyboard.jpg",
+    "inStock": false
+  },
+  {
+    "id": 5,
+    "name": "Gaming Mouse",
+    "price": 1599,
+    "description": "High-precision gaming mouse with customizable buttons",
+    "category": "Electronics",
+    "image": "/assets/images/gaming-mouse.jpg",
+    "inStock": true
+  },
+  {
+    "id": 6,
+    "name": "USB-C Hub",
+    "price": 899,
+    "description": "Multi-port USB-C hub with HDMI, USB-A, and SD card slots",
+    "category": "Accessories",
+    "image": "/assets/images/usb-hub.jpg",
+    "inStock": true
+  },
+  {
+    "id": 7,
+    "name": "Wireless Charger",
+    "price": 799,
+    "description": "Fast wireless charging pad compatible with Qi devices",
+    "category": "Accessories",
+    "image": "/assets/images/wireless-charger.jpg",
+    "inStock": true
+  },
+  {
+    "id": 8,
+    "name": "Monitor Stand",
+    "price": 1899,
+    "description": "Height-adjustable monitor stand with cable management",
+    "category": "Office",
+    "image": "/assets/images/monitor-stand.jpg",
+    "inStock": true
+  }
+]

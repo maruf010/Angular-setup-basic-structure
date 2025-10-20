@@ -1,0 +1,48 @@
+<div class="products-container">
+  <h2>Ecommerce Products</h2>
+  
+  <!-- Environment Info -->
+  <div class="environment-info">
+    <h3>Environment Configuration</h3>
+    <p><strong>Environment:</strong> {{ isProduction ? 'Production' : 'Development' }}</p>
+    <p><strong>API Base URL:</strong> {{ apiBaseUrl }}</p>
+    <p><strong>Assets URL:</strong> {{ assetsUrl }}</p>
+    <p><strong>App Name:</strong> {{ appName }}</p>
+    <p><strong>Version:</strong> {{ version }}</p>
+  </div>
+
+  <!-- Products List -->
+  <div class="products-grid" *ngIf="products.length > 0; else loading">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-image">
+        <img [src]="product.image || '/assets/images/placeholder.jpg'" 
+             [alt]="product.name"
+             (error)="onImageError($event)">
+      </div>
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-meta">
+          <span class="product-category">{{ product.category }}</span>
+          <span class="product-price">{{ product.price | currency:'BDT':'symbol':'1.0-0' }}</span>
+        </div>
+        <div class="product-status">
+          <span [class]="product.inStock ? 'in-stock' : 'out-of-stock'">
+            {{ product.inStock ? 'In Stock' : 'Out of Stock' }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <div class="loading">
+      <p>Loading products...</p>
+    </div>
+  </ng-template>
+
+  <!-- Error Message -->
+  <div *ngIf="error" class="error-message">
+    <p>{{ error }}</p>
+  </div>
+</div>
